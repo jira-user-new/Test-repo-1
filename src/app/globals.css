@@ -1,0 +1,84 @@
+@import 'tailwindcss';
+
+:root {
+  color-scheme: light;
+  --background: #f3f6e9;
+  --foreground: #1e3425;
+  --muted-foreground: #46604c;
+  --forest: #234d35;
+  --pine: #2f6844;
+  --pine-light: #438252;
+  --bark: #73533a;
+  --sky: #c6e6eb;
+  --sun: #f8d77b;
+  --sun-halo: rgb(248 215 123 / 25%);
+  --hill-back: #a5c99c;
+  --hill-front: #78ad79;
+  --meadow-front: #619b68;
+  --meadow: #82b875;
+  --road: #b7a18b;
+  --road-edge: #d4c6ad;
+  --road-mark: #f8edc9;
+  --grass: #4d885a;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-forest: var(--forest);
+  --color-pine: var(--pine);
+  --color-pine-light: var(--pine-light);
+  --color-bark: var(--bark);
+  --color-sky: var(--sky);
+  --color-sun: var(--sun);
+  --color-sun-halo: var(--sun-halo);
+  --color-hill-back: var(--hill-back);
+  --color-hill-front: var(--hill-front);
+  --color-meadow-front: var(--meadow-front);
+  --color-meadow: var(--meadow);
+  --color-road: var(--road);
+  --color-road-edge: var(--road-edge);
+  --color-road-mark: var(--road-mark);
+  --color-grass: var(--grass);
+  --font-heading: var(--font-body);
+  --font-sans: var(--font-body);
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@utility animate-fade-in {
+  animation: fade-in 240ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@layer base {
+  * {
+    border-color: color-mix(in srgb, var(--forest), transparent 82%);
+  }
+  body {
+    min-height: 100%;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-body), sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+}
